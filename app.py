@@ -42,7 +42,14 @@ logo_path = "Outlook-shjai1sj.png"
 
 header_col1, header_col2 = st.columns([1, 6])
 with header_col1:
-    st.image(logo_path, width=72)
+    try:
+        from pathlib import Path
+        if Path(logo_path).exists():
+            st.image(logo_path, width=72)
+        else:
+            st.markdown("<div style='font-size:14px;font-weight:700;color:#111827;'>[Logo manquant]</div>", unsafe_allow_html=True)
+    except Exception:
+        st.markdown("<div style='font-size:14px;font-weight:700;color:#111827;'>[Logo indisponible]</div>", unsafe_allow_html=True)
 with header_col2:
     st.markdown("<h1 style='margin:0;color:#111827'>Distriprot Visualisateur de Picklists</h1>", unsafe_allow_html=True)
     st.markdown("<p style='margin:3px 0 0;color:#1f2937;font-size:0.95rem;'>Importer un CSV et visualiser les recharges par produit et machine.</p>", unsafe_allow_html=True)
